@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0ea5e9">
+    <title>BreastCare AI | Intelligent Cancer Detection</title>
+    <meta name="description"
+        content="AI-powered breast cancer detection from histopathology images. Fast, accurate, and secure analysis using deep learning.">
+    <meta name="keywords" content="breast cancer detection, AI, histopathology, IDC, machine learning, medical imaging">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔬</text></svg>">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <!-- Background Pattern -->
+    <div class="bg-pattern"></div>
+
+    <div class="app-container">
+        <!-- Navigation Header -->
+        <header class="header">
+            <div class="header-inner">
+                <div class="brand">
+                    <div class="brand-logo">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                        </svg>
+                    </div>
+                    <div class="brand-text">
+                        <span class="brand-name">BreastCare AI</span>
+                        <span class="brand-tagline">Histopathology Analysis</span>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <div class="model-status">
+                        <span class="status-indicator"></span>
+                        <span class="status-label">Model Active</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    AI-Powered <span class="gradient-text">Cancer Detection</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Upload histopathology images for instant, accurate analysis powered by deep learning
+                </p>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats-section">
+            <div class="stat-card">
+                <div class="stat-icon stat-accuracy">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                        <polyline points="22 4 12 14.01 9 11.01" />
+                    </svg>
+                </div>
+                <div class="stat-content">
+                    <span class="stat-value">87%+</span>
+                    <span class="stat-label">Accuracy Rate</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon stat-speed">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                    </svg>
+                </div>
+                <div class="stat-content">
+                    <span class="stat-value">&lt;2s</span>
+                    <span class="stat-label">Analysis Time</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon stat-data">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path
+                            d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                        <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                        <line x1="12" y1="22.08" x2="12" y2="12" />
+                    </svg>
+                </div>
+                <div class="stat-content">
+                    <span class="stat-value">277K+</span>
+                    <span class="stat-label">Training Images</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon stat-secure">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                    </svg>
+                </div>
+                <div class="stat-content">
+                    <span class="stat-value">100%</span>
+                    <span class="stat-label">Privacy First</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Analysis Section -->
+        <main class="main-section">
+            <div class="analysis-card">
+                <div class="card-header">
+                    <h2>Upload Image for Analysis</h2>
+                    <p>Drag and drop or click to upload histopathology image (50×50 patches)</p>
+                </div>
+
+                <!-- Upload Zone -->
+                <div class="upload-zone" id="uploadZone">
+                    <input type="file" id="fileInput" accept=".png,.jpg,.jpeg,.bmp,.tiff" hidden>
+
+                    <div class="upload-placeholder" id="uploadPlaceholder">
+                        <div class="upload-icon-wrapper">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                <polyline points="17 8 12 3 7 8" />
+                                <line x1="12" y1="3" x2="12" y2="15" />
+                            </svg>
+                        </div>
+                        <span class="upload-text">Drop image here or <span class="upload-link">browse</span></span>
+                        <span class="upload-hint">Supports PNG, JPG, JPEG, BMP, TIFF</span>
+                    </div>
+
+                    <div class="preview-container" id="previewContainer">
+                        <div class="preview-image-wrapper">
+                            <img id="previewImage" src="" alt="Preview">
+                        </div>
+                        <div class="preview-info">
+                            <span class="preview-filename" id="previewFilename">-</span>
+                            <button class="preview-change-btn" id="changeBtn">Change Image</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analyze Button -->
+                <button class="analyze-button" id="analyzeBtn" disabled>
+                    <span class="btn-content">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8" />
+                            <path d="m21 21-4.35-4.35" />
+                        </svg>
+                        <span>Analyze Image</span>
+                    </span>
+                    <span class="btn-loading">
+                        <svg class="spinner" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none"
+                                stroke-dasharray="31.4 31.4" />
+                        </svg>
+                        <span>Analyzing...</span>
+                    </span>
+                </button>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-card" id="resultsCard">
+                <div class="results-header">
+                    <h2>Analysis Results</h2>
+                    <button class="reset-btn" id="resetBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+                            <path d="M21 3v5h-5" />
+                            <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+                            <path d="M8 16H3v5" />
+                        </svg>
+                        New Analysis
+                    </button>
+                </div>
+
+                <div class="result-banner" id="resultBanner">
+                    <div class="result-icon" id="resultIcon"></div>
+                    <div class="result-text">
+                        <h3 id="resultTitle">-</h3>
+                        <p id="resultDescription">-</p>
+                    </div>
+                </div>
+
+                <div class="metrics-grid">
+                    <div class="metric-card confidence-metric">
+                        <span class="metric-label">Confidence Score</span>
+                        <div class="confidence-display">
+                            <span class="confidence-value" id="confidencePercent">-</span>
+                            <div class="confidence-bar-container">
+                                <div class="confidence-bar" id="confidenceBar"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card probability-metric">
+                        <span class="metric-label">Class Probabilities</span>
+                        <div class="prob-list">
+                            <div class="prob-item">
+                                <span class="prob-indicator benign"></span>
+                                <span class="prob-name">Benign (Non-IDC)</span>
+                                <span class="prob-value" id="benignProb">-</span>
+                            </div>
+                            <div class="prob-item">
+                                <span class="prob-indicator malignant"></span>
+                                <span class="prob-name">Malignant (IDC)</span>
+                                <span class="prob-value" id="malignantProb">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="disclaimer-box">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M12 16v-4" />
+                        <path d="M12 8h.01" />
+                    </svg>
+                    <div class="disclaimer-text">
+                        <strong>Medical Disclaimer:</strong> This AI analysis is for educational and research purposes
+                        only.
+                        It should not be used as a substitute for professional medical diagnosis. Always consult a
+                        qualified
+                        healthcare provider for clinical decisions.
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- About Section -->
+        <section class="about-section">
+            <div class="about-grid">
+                <div class="about-card">
+                    <div class="about-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                            <path d="M2 17l10 5 10-5" />
+                            <path d="M2 12l10 5 10-5" />
+                        </svg>
+                    </div>
+                    <h3>EfficientNet Architecture</h3>
+                    <p>State-of-the-art transfer learning model optimized for medical image classification</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
+                            <polyline points="14 2 14 8 20 8" />
+                            <line x1="16" y1="13" x2="8" y2="13" />
+                            <line x1="16" y1="17" x2="8" y2="17" />
+                            <line x1="10" y1="9" x2="8" y2="9" />
+                        </svg>
+                    </div>
+                    <h3>IDC Detection</h3>
+                    <p>Identifies Invasive Ductal Carcinoma - the most common type of breast cancer</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        </svg>
+                    </div>
+                    <h3>Data Privacy</h3>
+                    <p>Your images are processed locally and never stored on our servers</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="footer-logo">🔬</span>
+                    <span>BreastCare AI</span>
+                </div>
+                <div class="footer-tech">
+                    Powered by <strong>EfficientNet</strong> • Built with <strong>PyTorch</strong> &
+                    <strong>Flask</strong>
+                </div>
+                <div class="footer-credits">
+                    Dataset: Kaggle Breast Histopathology Images
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="15" y1="9" x2="9" y2="15" />
+            <line x1="9" y1="9" x2="15" y2="15" />
+        </svg>
+        <span id="toastMessage">Error occurred</span>
+        <button class="toast-close" onclick="hideToast()">×</button>
+    </div>
+
+    <script>
+        // ===== DOM Elements =====
+        const uploadZone = document.getElementById('uploadZone');
+        const uploadPlaceholder = document.getElementById('uploadPlaceholder');
+        const previewContainer = document.getElementById('previewContainer');
+        const previewImage = document.getElementById('previewImage');
+        const previewFilename = document.getElementById('previewFilename');
+        const fileInput = document.getElementById('fileInput');
+        const changeBtn = document.getElementById('changeBtn');
+        const analyzeBtn = document.getElementById('analyzeBtn');
+        const resultsCard = document.getElementById('resultsCard');
+        const resetBtn = document.getElementById('resetBtn');
+        const toast = document.getElementById('toast');
+
+        let selectedFile = null;
+
+        // ===== File Upload =====
+        uploadZone.addEventListener('click', (e) => {
+            if (!e.target.closest('#changeBtn') && !previewContainer.style.display.includes('flex')) {
+                fileInput.click();
+            }
+        });
+
+        changeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            fileInput.click();
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleFile(e.target.files[0]);
+            }
+        });
+
+        // Drag and Drop
+        uploadZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadZone.classList.add('drag-over');
+        });
+
+        uploadZone.addEventListener('dragleave', () => {
+            uploadZone.classList.remove('drag-over');
+        });
+
+        uploadZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadZone.classList.remove('drag-over');
+            if (e.dataTransfer.files.length > 0) {
+                handleFile(e.dataTransfer.files[0]);
+            }
+        });
+
+        function handleFile(file) {
+            const validTypes = ['image/png', 'image/jpeg', 'image/jpg', 'image/bmp', 'image/tiff'];
+            if (!validTypes.includes(file.type)) {
+                showToast('Invalid file type. Please upload PNG, JPG, JPEG, BMP, or TIFF.');
+                return;
+            }
+
+            if (file.size > 16 * 1024 * 1024) {
+                showToast('File too large. Maximum size is 16MB.');
+                return;
+            }
+
+            selectedFile = file;
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                previewImage.src = e.target.result;
+                previewFilename.textContent = file.name;
+                uploadPlaceholder.style.display = 'none';
+                previewContainer.style.display = 'flex';
+                analyzeBtn.disabled = false;
+                resultsCard.classList.remove('visible');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // ===== Analysis =====
+        analyzeBtn.addEventListener('click', async () => {
+            if (!selectedFile) return;
+
+            analyzeBtn.classList.add('loading');
+            analyzeBtn.disabled = true;
+
+            try {
+                const formData = new FormData();
+                formData.append('file', selectedFile);
+
+                const response = await fetch('/predict', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    displayResults(data.prediction);
+                } else {
+                    showToast(data.error || 'Analysis failed. Please try again.');
+                }
+            } catch (error) {
+                showToast('Network error. Please check your connection.');
+            } finally {
+                analyzeBtn.classList.remove('loading');
+                analyzeBtn.disabled = false;
+            }
+        });
+
+        function displayResults(prediction) {
+            const resultBanner = document.getElementById('resultBanner');
+            const resultIcon = document.getElementById('resultIcon');
+            const resultTitle = document.getElementById('resultTitle');
+            const resultDescription = document.getElementById('resultDescription');
+            const confidencePercent = document.getElementById('confidencePercent');
+            const confidenceBar = document.getElementById('confidenceBar');
+            const benignProb = document.getElementById('benignProb');
+            const malignantProb = document.getElementById('malignantProb');
+
+            // Update banner
+            resultBanner.className = 'result-banner ' + (prediction.is_cancer ? 'malignant' : 'benign');
+
+            if (prediction.is_cancer) {
+                resultIcon.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                    <line x1="12" y1="9" x2="12" y2="13"/>
+                    <line x1="12" y1="17" x2="12.01" y2="17"/>
+                </svg>`;
+                resultTitle.textContent = 'Malignant Tissue Detected';
+                resultDescription.textContent = 'IDC (Invasive Ductal Carcinoma) indicators found in this sample';
+            } else {
+                resultIcon.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                    <polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>`;
+                resultTitle.textContent = 'Benign Tissue Detected';
+                resultDescription.textContent = 'No IDC indicators found in this sample';
+            }
+
+            // Update confidence
+            confidencePercent.textContent = prediction.confidence + '%';
+            confidenceBar.style.width = prediction.confidence + '%';
+            confidenceBar.className = 'confidence-bar ' + (prediction.is_cancer ? 'malignant' : 'benign');
+
+            // Update probabilities
+            benignProb.textContent = prediction.probabilities.healthy + '%';
+            malignantProb.textContent = prediction.probabilities.cancer + '%';
+
+            // Show results
+            resultsCard.classList.add('visible');
+            setTimeout(() => {
+                resultsCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
+        }
+
+        // ===== Reset =====
+        resetBtn.addEventListener('click', () => {
+            selectedFile = null;
+            fileInput.value = '';
+            previewContainer.style.display = 'none';
+            uploadPlaceholder.style.display = 'flex';
+            analyzeBtn.disabled = true;
+            resultsCard.classList.remove('visible');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // ===== Toast =====
+        function showToast(message) {
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.add('show');
+            setTimeout(hideToast, 5000);
+        }
+
+        function hideToast() {
+            toast.classList.remove('show');
+        }
+    </script>
+</body>
+
+</html>
